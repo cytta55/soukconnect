@@ -5,22 +5,35 @@ import pytest
 
 from soukconnect.client import Client
 from soukconnect.commande import Commande, StatutCommande
-from soukconnect.exceptions import PanierVide, StockInsuffisant, TransitionInterdite
+from soukconnect.exceptions import (
+    PaiementRefuseError,
+    PanierVideError,
+    StockInsuffisantError,
+    TransitionInterditeError,
+)
+from soukconnect.paiement import (
+    PaiementCarte,
+    PaiementLivraison,
+    PaiementMobile,
+    PaiementVirement,
+    PasserelleSimulee,
+)
 from soukconnect.panier import Panier
-from soukconnect.produit import Produit
+from soukconnect.produit import ProduitEnStock
 
 YOUSSEF = Client("Youssef Alaoui", "youssef@example.ma", "Casablanca")
+CARTE_TEST = "4111 1111 1111 1111"
 
 
-def huile(stock: int = 10) -> Produit:
-    return Produit("ARG-250", "Huile d'argan 250 ml", Decimal("149.90"), stock)
+def huile(stock: int = 10) -> ProduitEnStock:
+    return ProduitEnStock("ARG-250", "Huile d'argan 250 ml", Decimal("149.90"), stock)
 
 
-def tapis(stock: int = 2) -> Produit:
-    return Produit("TAP-01", "Tapis Azilal 2 × 1 m", Decimal("1200.00"), stock)
+def tapis(stock: int = 2) -> ProduitEnStock:
+    return ProduitEnStock("TAP-01", "Tapis Azilal 2 × 1 m", Decimal("1200.00"), stock)
 
 
-def commande_de(*achats: tuple[Produit, int]) -> Commande:
+def commande_de(*achats: tuple[ProduitEnStock, int]) -> Commande:
     panier = Panier(YOUSSEF)
     for produit, quantite in achats:
         panier.ajouter(produit, quantite)
@@ -46,7 +59,7 @@ def test_commander_reserve_le_stock_et_vide_le_panier():
 
 
 def test_un_panier_vide_ne_donne_pas_de_commande():
-    with pytest.raises(PanierVide):
+    with pytest.raises(PanierVideError):
         Commande.depuis_panier(Panier(YOUSSEF))
 
 
@@ -56,7 +69,7 @@ def test_reservation_tout_ou_rien():
     panier.ajouter(produit_ok, 2)
     panier.ajouter(produit_rare, 1)
     produit_rare.reserver(1)  # un autre client prend le dernier tapis entre-temps
-    with pytest.raises(StockInsuffisant):
+    with pytest.raises(StockInsuffisantError):
         Commande.depuis_panier(panier)
     assert produit_ok.stock == 10  # la réservation de l'huile a été défaite
 
@@ -81,24 +94,25 @@ def test_livraison_gratuite_au_dela_de_500():
 
 def test_cycle_de_vie_normal():
     commande = commande_de((huile(), 1))
-    commande.payer()
+    recu = commande.payer(PaiementLivraison())
     commande.expedier()
     commande.livrer()
+    assert commande.recu == recu
     assert commande.statut is StatutCommande.LIVREE
     assert len(commande.historique) == 4
 
 
 def test_on_ne_peut_pas_expedier_une_commande_non_payee():
     commande = commande_de((huile(), 1))
-    with pytest.raises(TransitionInterdite):
+    with pytest.raises(TransitionInterditeError):
         commande.expedier()
 
 
 def test_on_ne_peut_pas_annuler_une_commande_expediee():
     commande = commande_de((huile(), 1))
-    commande.payer()
+    commande.payer(PaiementLivraison())
     commande.expedier()
-    with pytest.raises(TransitionInterdite):
+    with pytest.raises(TransitionInterditeError):
         commande.annuler()
 
 
@@ -108,3 +122,28 @@ def test_annuler_remet_le_stock():
     commande.annuler()
     assert produit.stock == 10
     assert commande.statut is StatutCommande.ANNULEE
+
+
+@pytest.mark.parametrize(
+    "moyen",
+    [
+        PaiementCarte(CARTE_TEST, PasserelleSimulee()),
+        PaiementVirement(),
+        PaiementLivraison(),
+        PaiementMobile("0612345678"),
+    ],
+    ids=lambda m: type(m).__name__,
+)
+def test_polymorphisme_la_commande_accepte_tout_moyen(moyen):
+    commande = commande_de((huile(), 1))
+    recu = commande.payer(moyen)
+    assert recu.montant == commande.total()
+    assert commande.statut is StatutCommande.PAYEE
+
+
+def test_paiement_refuse_ne_change_pas_le_statut():
+    commande = commande_de((tapis(stock=5), 3))  # 3 600 DH > plafond livraison (3 000 DH)
+    with pytest.raises(PaiementRefuseError):
+        commande.payer(PaiementLivraison())
+    assert commande.statut is StatutCommande.EN_ATTENTE
+    assert commande.recu is None
