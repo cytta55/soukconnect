@@ -3,13 +3,13 @@ from decimal import Decimal
 import pytest
 
 from soukconnect.cooperative import Cooperative
-from soukconnect.exceptions import QuantiteInvalide, StockInsuffisant
-from soukconnect.produit import Produit
+from soukconnect.exceptions import QuantiteInvalideError, StockInsuffisantError
+from soukconnect.produit import ProduitEnStock
 
 
-def creer_huile(stock: int = 10) -> Produit:
+def creer_huile(stock: int = 10) -> ProduitEnStock:
     cooperative = Cooperative("Coopérative Argan Mogador", "Essaouira")
-    return Produit("ARG-250", "Huile d'argan 250 ml", Decimal("149.90"), stock, cooperative)
+    return ProduitEnStock("ARG-250", "Huile d'argan 250 ml", Decimal("149.90"), stock, cooperative)
 
 
 def test_un_produit_garde_ses_attributs():
@@ -22,17 +22,17 @@ def test_un_produit_garde_ses_attributs():
 @pytest.mark.parametrize("sku", ["arg-250", "ARG250", "AR-250", "ARG-1", ""])
 def test_un_sku_mal_forme_est_refuse(sku):
     with pytest.raises(ValueError):
-        Produit(sku, "Huile", Decimal("10"))
+        ProduitEnStock(sku, "Huile", Decimal("10"))
 
 
 def test_un_prix_negatif_ou_nul_est_refuse():
     with pytest.raises(ValueError):
-        Produit("ARG-250", "Huile", Decimal("0"))
+        ProduitEnStock("ARG-250", "Huile", Decimal("0"))
 
 
 def test_un_prix_en_float_est_refuse():
     with pytest.raises(TypeError):
-        Produit("ARG-250", "Huile", 149.90)
+        ProduitEnStock("ARG-250", "Huile", 149.90)
 
 
 def test_reserver_diminue_le_stock():
@@ -43,14 +43,14 @@ def test_reserver_diminue_le_stock():
 
 def test_le_stock_ne_devient_jamais_negatif():
     huile = creer_huile(stock=2)
-    with pytest.raises(StockInsuffisant):
+    with pytest.raises(StockInsuffisantError):
         huile.reserver(3)
     assert huile.stock == 2  # rien n'a bougé
 
 
 @pytest.mark.parametrize("quantite", [0, -1, 2.5, "3", True])
 def test_une_quantite_invalide_est_refusee(quantite):
-    with pytest.raises(QuantiteInvalide):
+    with pytest.raises(QuantiteInvalideError):
         creer_huile().reserver(quantite)
 
 
