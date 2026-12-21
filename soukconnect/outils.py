@@ -22,11 +22,7 @@ def formater_prix(montant: Decimal) -> str:
 def sans_accents(texte: str) -> str:
     """Supprime les accents d'un texte."""
     decompose = unicodedata.normalize("NFD", texte)
-    return "".join(
-        caractere
-        for caractere in decompose
-        if unicodedata.category(caractere) != "Mn"
-    )
+    return "".join(caractere for caractere in decompose if unicodedata.category(caractere) != "Mn")
 
 
 def mots_normalises(texte: str) -> list[str]:
