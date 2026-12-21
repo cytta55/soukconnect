@@ -1,7 +1,7 @@
 """Exceptions métier de SoukConnect.
 
-Une exception métier porte un nom qui parle au métier (StockInsuffisant)
-plutôt qu'une erreur technique générique (ValueError).
+Une exception métier porte un nom qui parle au métier
+plutôt qu'une erreur technique générique.
 """
 
 
@@ -30,7 +30,21 @@ class PanierVideError(SoukConnectError):
 
 
 class TransitionInterditeError(SoukConnectError):
-    """Le statut actuel de la commande n'autorise pas cette action."""
+    """Le statut actuel de la commande n'autorise pas cette transition."""
+
 
 class PaiementRefuseError(SoukConnectError):
-    """Levée lorsqu'un paiement est refusé (plafond, banque, montant)."""
+    """Le moyen de paiement a refusé l'opération."""
+
+
+class CodePromoInvalide(SoukConnectError):  # noqa: N818 (nom imposé par le sujet)
+    """Le code est expiré ou son montant minimum n'est pas atteint."""
+
+
+# Alias pour conserver les noms français utilisés dans certains TP/tests.
+ErreurSoukConnect = SoukConnectError
+StockInsuffisant = StockInsuffisantError
+QuantiteInvalide = QuantiteInvalideError
+PanierVide = PanierVideError
+TransitionInterdite = TransitionInterditeError
+PaiementRefuse = PaiementRefuseError

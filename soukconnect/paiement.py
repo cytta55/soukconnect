@@ -93,6 +93,8 @@ class PaiementCarte(MoyenPaiement):
 
     def __repr__(self) -> str:
         return f"PaiementCarte(**** {self._fin})"
+
+
 class PaiementVirement(MoyenPaiement):
     """Paiement par virement bancaire (encaissement différé)."""
 
@@ -123,6 +125,7 @@ class PaiementLivraison(MoyenPaiement):
             "À encaisser par le livreur",
             encaisse=False,
         )
+
 
 class PaiementMobile(MoyenPaiement):
     """Ajouté en fin de TP3 : une classe de plus, aucune modification de Commande."""

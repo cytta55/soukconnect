@@ -17,3 +17,11 @@ target-version = "py312"
 # E/W : style PEP 8 · F : erreurs (variables inutilisées…) · I : ordre des imports
 # N : nommage PEP 8 · B : pièges fréquents · UP : syntaxe moderne · SIM : simplifications
 select = ["E", "W", "F", "I", "N", "B", "UP", "SIM"]
+
+[tool.coverage.run]
+source = ["soukconnect"]
+branch = true
+
+[tool.coverage.report]
+show_missing = true
+fail_under = 80
