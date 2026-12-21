@@ -14,8 +14,7 @@ class StockInsuffisantError(SoukConnectError):
 
     def __init__(self, sku: str, demande: int, disponible: int):
         super().__init__(
-            f"Stock insuffisant pour {sku} : "
-            f"{demande} demandé(s), {disponible} disponible(s)"
+            f"Stock insuffisant pour {sku} : {demande} demandé(s), {disponible} disponible(s)"
         )
         self.sku = sku
         self.demande = demande
@@ -38,7 +37,7 @@ class PaiementRefuseError(SoukConnectError):
     """Le moyen de paiement a refusé l'opération."""
 
 
-class CodePromoInvalide(SoukConnectError):
+class CodePromoInvalide(SoukConnectError):  # noqa: N818 (nom imposé par le sujet)
     """Le code est expiré ou son montant minimum n'est pas atteint."""
 
 

@@ -6,9 +6,8 @@ Lancer depuis la racine du dépôt : python -m mesures.mesure_tp4
 from collections import deque
 from decimal import Decimal
 
-from soukconnect.catalogue import Catalogue
-
 from mesures.outils_mesure import mediane_ms, sku_numero
+from soukconnect.catalogue import Catalogue
 from soukconnect.produit import ProduitEnStock
 
 TAILLES = [1_000, 10_000, 100_000]

@@ -167,6 +167,8 @@ class ProduitEnStock(Produit):
             f"ProduitEnStock(sku={self.sku!r}, nom={self.nom!r}, "
             f"prix=Decimal('{self.prix}'), stock={self._stock})"
         )
+
+
 class ProduitSurMesure(Produit):
     """Produit fabriqué à la commande (ex. tapis sur mesure)."""
 

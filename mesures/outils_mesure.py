@@ -1,4 +1,3 @@
-
 """Outils communs aux scripts de mesure."""
 
 import statistics
