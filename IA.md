@@ -83,3 +83,6 @@ Je n'ai donc pas trouvé les six défauts classiques : sur cette réponse, ils s
 ## Conclusion
 
 L'IA a évité les défauts de la liste, mais le code reste fragile : les règles métier (stock jamais négatif, un paiement ne change pas de statut n'importe comment) sont écrites mais pas protégées. Un code qui a l'air propre ne dispense pas de relire les invariants et d'écrire des tests.
+
+Couverture au début du TP6 : 92,81 %
+ Couverture a la fin du tp6 : 92.63%
