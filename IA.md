@@ -86,3 +86,4 @@ L'IA a évité les défauts de la liste, mais le code reste fragile : les règle
 
 Couverture au début du TP6 : 92,81 %
  Couverture a la fin du tp6 : 92.63%
+- **TP7 — Étape 6 (Revue US-33)** : relecture du diff de `feature/us-33-recherche` avec l'IA comme 3e relecteur (zone verte) ; remarques consolidées dans `docs/revue-de-code.md`. Validation humaine maintenue par l'enseignant.
