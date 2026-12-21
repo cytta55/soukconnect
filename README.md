@@ -48,3 +48,6 @@ IA.md          journal d'utilisation de l'IA
 - [ ] TP6 · Tests et qualité
 - [ ] TP7 · Travail collaboratif
 - [ ] TP8 · API web et volet IA
+![alt text](image.png)
+## Qualité du code (TP6)
+![Tableau de bord SonarQube](docs/sonarqube-tp6.png)
