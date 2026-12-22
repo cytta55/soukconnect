@@ -1,0 +1,134 @@
+[
+  {
+    "sku": "ATL-02",
+    "nom": "Guide des recettes à l'argan",
+    "prix": 4900,
+    "type": "numerique",
+    "stock": null,
+    "disponible": true,
+    "categorie": "Ateliers en ligne",
+    "cooperative": "Coopérative Argan Mogador",
+    "delai_livraison_jours": 0
+  },
+  {
+    "sku": "ARG-310",
+    "nom": "Amlou aux amandes 300 g",
+    "prix": 8900,
+    "type": "en_stock",
+    "stock": 30,
+    "disponible": true,
+    "categorie": "Amlou",
+    "cooperative": "Coopérative Argan Mogador",
+    "delai_livraison_jours": 3
+  },
+  {
+    "sku": "ARG-260",
+    "nom": "Huile d'argan alimentaire 250 ml",
+    "prix": 13900,
+    "type": "en_stock",
+    "stock": 25,
+    "disponible": true,
+    "categorie": "Huiles",
+    "cooperative": "Coopérative Argan Mogador",
+    "delai_livraison_jours": 3
+  },
+  {
+    "sku": "ARG-250",
+    "nom": "Huile d'argan cosmétique 250 ml",
+    "prix": 14990,
+    "type": "en_stock",
+    "stock": 40,
+    "disponible": true,
+    "categorie": "Huiles",
+    "cooperative": "Coopérative Argan Mogador",
+    "delai_livraison_jours": 3
+  },
+  {
+    "sku": "ATL-01",
+    "nom": "Atelier en ligne : initiation au tissage",
+    "prix": 15000,
+    "type": "numerique",
+    "stock": null,
+    "disponible": true,
+    "categorie": "Ateliers en ligne",
+    "cooperative": "Coopérative Zarbia Azilal",
+    "delai_livraison_jours": 0
+  },
+  {
+    "sku": "CUI-07",
+    "nom": "Babouches en cuir de Fès",
+    "prix": 18000,
+    "type": "en_stock",
+    "stock": 15,
+    "disponible": true,
+    "categorie": "Maroquinerie",
+    "cooperative": "Coopérative Jeld Fès",
+    "delai_livraison_jours": 3
+  },
+  {
+    "sku": "POT-12",
+    "nom": "Tajine de Safi émaillé",
+    "prix": 22000,
+    "type": "en_stock",
+    "stock": 8,
+    "disponible": true,
+    "categorie": "Poterie",
+    "cooperative": "Coopérative Fakhar Safi",
+    "delai_livraison_jours": 3
+  },
+  {
+    "sku": "ARG-500",
+    "nom": "Huile d'argan cosmétique 500 ml",
+    "prix": 26900,
+    "type": "en_stock",
+    "stock": 6,
+    "disponible": true,
+    "categorie": "Huiles",
+    "cooperative": "Coopérative Argan Mogador",
+    "delai_livraison_jours": 3
+  },
+  {
+    "sku": "POT-20",
+    "nom": "Service à thé en céramique",
+    "prix": 34000,
+    "type": "en_stock",
+    "stock": 4,
+    "disponible": true,
+    "categorie": "Poterie",
+    "cooperative": "Coopérative Fakhar Safi",
+    "delai_livraison_jours": 3
+  },
+  {
+    "sku": "CUI-15",
+    "nom": "Sac en cuir tanné à la main",
+    "prix": 65000,
+    "type": "en_stock",
+    "stock": 5,
+    "disponible": true,
+    "categorie": "Maroquinerie",
+    "cooperative": "Coopérative Jeld Fès",
+    "delai_livraison_jours": 3
+  },
+  {
+    "sku": "TAP-01",
+    "nom": "Tapis Azilal 2 × 1 m",
+    "prix": 120000,
+    "type": "en_stock",
+    "stock": 3,
+    "disponible": true,
+    "categorie": "Tapis",
+    "cooperative": "Coopérative Zarbia Azilal",
+    "delai_livraison_jours": 3
+  },
+  {
+    "sku": "TAP-90",
+    "nom": "Tapis Azilal sur mesure",
+    "prix": 240000,
+    "type": "sur_mesure",
+    "stock": null,
+    "disponible": true,
+    "categorie": "Tapis",
+    "cooperative": "Coopérative Zarbia Azilal",
+    "delai_livraison_jours": 24
+  }
+]
