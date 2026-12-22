@@ -1,0 +1,16 @@
+[
+  {"question": "Combien de jours pour recevoir mon colis ?", "source": "livraison.md › Délais de livraison"},
+  {"question": "La livraison est-elle gratuite ?", "source": "livraison.md › Frais de livraison"},
+  {"question": "Comment suivre mon colis ?", "source": "livraison.md › Suivi du colis"},
+  {"question": "Livrez-vous à l'étranger ?", "source": "livraison.md › Livraison à l'étranger"},
+  {"question": "Puis-je retourner un tapis sur mesure ?", "source": "retours.md › Articles qui ne peuvent pas être retournés"},
+  {"question": "Combien de jours ai-je pour renvoyer un article ?", "source": "retours.md › Retourner un article"},
+  {"question": "Quel est le délai de remboursement ?", "source": "retours.md › Remboursement"},
+  {"question": "Mon tajine est arrivé cassé, que faire ?", "source": "retours.md › Article abîmé à la réception"},
+  {"question": "Puis-je payer en espèces à la livraison ?", "source": "paiement.md › Moyens de paiement acceptés"},
+  {"question": "Mon numéro de carte est-il conservé ?", "source": "paiement.md › Sécurité du paiement par carte"},
+  {"question": "Quelle référence indiquer sur mon virement ?", "source": "paiement.md › Paiement par virement"},
+  {"question": "Comment utiliser un code promo ?", "source": "paiement.md › Codes promo"},
+  {"question": "Quelle commission prend la plateforme ?", "source": "cooperatives.md › Commerce équitable"},
+  {"question": "Comment contacter une coopérative ?", "source": "cooperatives.md › Contacter une coopérative"}
+]

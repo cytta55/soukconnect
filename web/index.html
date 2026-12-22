@@ -5,20 +5,71 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="description" content="SoukConnect : les produits des coopératives d'artisans marocains, en direct.">
   <title>SoukConnect · Coopératives d'artisans</title>
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="boutique.css">
 </head>
 <body>
-  <header>
+  <header class="entete">
     <h1>SoukConnect</h1>
     <p>Les coopératives d'artisans marocains, en ligne.</p>
   </header>
-  <main>
-    <section>
-      <h2>Bientôt en ligne</h2>
-      <p>Huile d'argan d'Essaouira, poterie de Safi, tapis du Moyen Atlas : le catalogue arrive.</p>
+
+  <main class="mise-en-page">
+    <section class="catalogue" aria-labelledby="titre-catalogue">
+      <h2 id="titre-catalogue">Catalogue</h2>
+      <form id="filtres" class="filtres">
+        <label>Recherche <input type="search" name="q" placeholder="argan, tajine…"></label>
+        <label>Catégorie
+          <select name="categorie"><option value="">Toutes</option></select>
+        </label>
+        <label>Prix maximum (DH) <input type="number" name="prixMax" min="0" step="10"></label>
+        <button type="submit">Filtrer</button>
+      </form>
+      <p id="message-catalogue" class="message" aria-live="polite"></p>
+      <ul id="produits" class="grille"></ul>
     </section>
+
+    <aside class="colonne">
+      <section aria-labelledby="titre-panier" class="carte-bloc">
+        <h2 id="titre-panier">Panier</h2>
+        <ul id="lignes-panier" class="lignes"></ul>
+        <p class="total">Sous-total : <strong id="sous-total">0,00 DH</strong></p>
+        <form id="form-commande">
+          <label>Moyen de paiement
+            <select name="moyen" id="moyen">
+              <option value="livraison">À la livraison</option>
+              <option value="carte">Carte bancaire</option>
+              <option value="virement">Virement</option>
+              <option value="mobile">Paiement mobile</option>
+            </select>
+          </label>
+          <label id="champ-carte" hidden>Numéro de carte
+            <input name="numero_carte" inputmode="numeric" autocomplete="cc-number" placeholder="4111 1111 1111 1111">
+          </label>
+          <label id="champ-telephone" hidden>Téléphone
+            <input name="telephone" inputmode="tel" placeholder="06 12 34 56 78">
+          </label>
+          <button type="submit">Commander</button>
+        </form>
+        <p id="message-commande" class="message" aria-live="polite"></p>
+      </section>
+
+      <section aria-labelledby="titre-assistant" class="carte-bloc">
+        <h2 id="titre-assistant">Assistant client</h2>
+        <form id="form-assistant">
+          <label>Votre question
+            <input name="question" required minlength="3" maxlength="300" placeholder="Puis-je retourner un tapis ?">
+          </label>
+          <button type="submit">Demander</button>
+        </form>
+        <div id="reponse-assistant" class="reponse" aria-live="polite"></div>
+      </section>
+    </aside>
   </main>
-  <footer>
-    <p>Projet M114 · INNIA · Université Hassan 1er, Settat</p>
+
+  <footer class="pied">
+    <p>Projet M114 · INNIA · Université Hassan 1er, Settat · API documentée sur <a href="/docs">/docs</a></p>
   </footer>
+  <script src="boutique.js" type="module"></script>
 </body>
 </html>
