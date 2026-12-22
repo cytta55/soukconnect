@@ -16,14 +16,8 @@ DELAI_EXPEDITION_JOURS = 3
 
 def verifier_quantite(quantite: int) -> None:
     """Refuse toute quantité qui n'est pas un entier strictement positif."""
-    if (
-        isinstance(quantite, bool)
-        or not isinstance(quantite, int)
-        or quantite <= 0
-    ):
-        raise QuantiteInvalideError(
-            f"Quantité invalide : {quantite!r}"
-        )
+    if isinstance(quantite, bool) or not isinstance(quantite, int) or quantite <= 0:
+        raise QuantiteInvalideError(f"Quantité invalide : {quantite!r}")
 
 
 class Produit(ABC):
@@ -37,10 +31,7 @@ class Produit(ABC):
         cooperative: Cooperative | None = None,
     ):
         if not MOTIF_SKU.match(sku):
-            raise ValueError(
-                f"SKU invalide : {sku!r} "
-                "(attendu : ABC-123)"
-            )
+            raise ValueError(f"SKU invalide : {sku!r} (attendu : ABC-123)")
 
         self._sku = sku
         self.nom = nom
@@ -69,15 +60,10 @@ class Produit(ABC):
     @prix.setter
     def prix(self, valeur: Decimal) -> None:
         if not isinstance(valeur, Decimal):
-            raise TypeError(
-                "Le prix doit être un Decimal, "
-                "par exemple Decimal('149.90')"
-            )
+            raise TypeError("Le prix doit être un Decimal, par exemple Decimal('149.90')")
 
         if valeur <= 0:
-            raise ValueError(
-                "Le prix doit être strictement positif"
-            )
+            raise ValueError("Le prix doit être strictement positif")
 
         self._prix = arrondir(valeur)
 
@@ -116,19 +102,13 @@ class Produit(ABC):
         return Decimal("0")
 
     def __eq__(self, autre: object) -> bool:
-        return (
-            isinstance(autre, Produit)
-            and self._sku == autre._sku
-        )
+        return isinstance(autre, Produit) and self._sku == autre._sku
 
     def __hash__(self) -> int:
         return hash(self._sku)
 
     def __repr__(self) -> str:
-        return (
-            f"{type(self).__name__}"
-            f"(sku={self._sku!r}, nom={self._nom!r})"
-        )
+        return f"{type(self).__name__}(sku={self._sku!r}, nom={self._nom!r})"
 
 
 class ProduitEnStock(Produit):
@@ -150,24 +130,11 @@ class ProduitEnStock(Produit):
             cooperative,
         )
 
-        if (
-            isinstance(stock, bool)
-            or not isinstance(stock, int)
-            or stock < 0
-        ):
-            raise ValueError(
-                "Le stock initial doit être un entier "
-                "positif ou nul"
-            )
+        if isinstance(stock, bool) or not isinstance(stock, int) or stock < 0:
+            raise ValueError("Le stock initial doit être un entier positif ou nul")
 
-        if (
-            not isinstance(poids_kg, Decimal)
-            or poids_kg <= Decimal("0")
-        ):
-            raise ValueError(
-                "Un produit physique a un poids "
-                "strictement positif"
-            )
+        if not isinstance(poids_kg, Decimal) or poids_kg <= Decimal("0"):
+            raise ValueError("Un produit physique a un poids strictement positif")
 
         self._stock = stock
         self._poids_kg = poids_kg
@@ -242,19 +209,10 @@ class ProduitSurMesure(Produit):
             or not isinstance(delai_fabrication_jours, int)
             or delai_fabrication_jours < 1
         ):
-            raise ValueError(
-                "Le délai de fabrication doit être "
-                "d'au moins 1 jour"
-            )
+            raise ValueError("Le délai de fabrication doit être d'au moins 1 jour")
 
-        if (
-            not isinstance(poids_kg, Decimal)
-            or poids_kg <= Decimal("0")
-        ):
-            raise ValueError(
-                "Un produit physique doit avoir "
-                "un poids strictement positif"
-            )
+        if not isinstance(poids_kg, Decimal) or poids_kg <= Decimal("0"):
+            raise ValueError("Un produit physique doit avoir un poids strictement positif")
 
         super().__init__(
             sku,
@@ -263,9 +221,7 @@ class ProduitSurMesure(Produit):
             cooperative,
         )
 
-        self._delai_fabrication_jours = (
-            delai_fabrication_jours
-        )
+        self._delai_fabrication_jours = delai_fabrication_jours
         self._poids_kg = arrondir(poids_kg)
 
     @property
@@ -277,10 +233,7 @@ class ProduitSurMesure(Produit):
         return self._poids_kg
 
     def delai_livraison_jours(self) -> int:
-        return (
-            self._delai_fabrication_jours
-            + DELAI_EXPEDITION_JOURS
-        )
+        return self._delai_fabrication_jours + DELAI_EXPEDITION_JOURS
 
 
 class ProduitNumerique(Produit):

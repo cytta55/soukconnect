@@ -73,9 +73,7 @@ def decouper(source: str, contenu: str) -> list[Passage]:
     for ligne in contenu.splitlines():
         if ligne.startswith("## "):
             if lignes:
-                passages.append(
-                    Passage(source, titre, " ".join(lignes))
-                )
+                passages.append(Passage(source, titre, " ".join(lignes)))
 
             titre = ligne[3:].strip()
             lignes = []
@@ -91,11 +89,7 @@ def decouper(source: str, contenu: str) -> list[Passage]:
 
 def filtrer_injections(passages: list[Passage]) -> list[Passage]:
     """Garde-fou : un passage contenant des instructions n'est pas indexé."""
-    return [
-        passage
-        for passage in passages
-        if not MOTIF_INJECTION.search(passage.texte)
-    ]
+    return [passage for passage in passages if not MOTIF_INJECTION.search(passage.texte)]
 
 
 class IndexPassages:
@@ -105,50 +99,29 @@ class IndexPassages:
         self._passages = list(passages)
 
         documents = [
-            Counter(
-                termes(
-                    f"{passage.titre} {passage.texte}"
-                )
-            )
-            for passage in self._passages
+            Counter(termes(f"{passage.titre} {passage.texte}")) for passage in self._passages
         ]
 
         nombre = len(documents)
 
-        frequence_doc = Counter(
-            mot
-            for document in documents
-            for mot in document
-        )
+        frequence_doc = Counter(mot for document in documents for mot in document)
 
         self._idf = {
-            mot: math.log((1 + nombre) / (1 + frequence))
-            + 1
+            mot: math.log((1 + nombre) / (1 + frequence)) + 1
             for mot, frequence in frequence_doc.items()
         }
 
-        self._vecteurs = [
-            self._vectoriser(document)
-            for document in documents
-        ]
+        self._vecteurs = [self._vectoriser(document) for document in documents]
 
     def _vectoriser(
         self,
         compte: Counter,
     ) -> dict[str, float]:
-        vecteur = {
-            mot: frequence * self._idf.get(mot, 0.0)
-            for mot, frequence in compte.items()
-        }
+        vecteur = {mot: frequence * self._idf.get(mot, 0.0) for mot, frequence in compte.items()}
 
-        norme = math.sqrt(
-            sum(valeur * valeur for valeur in vecteur.values())
-        ) or 1.0
+        norme = math.sqrt(sum(valeur * valeur for valeur in vecteur.values())) or 1.0
 
-        return {
-            mot: valeur / norme
-            for mot, valeur in vecteur.items()
-        }
+        return {mot: valeur / norme for mot, valeur in vecteur.items()}
 
     def rechercher(
         self,
@@ -156,17 +129,12 @@ class IndexPassages:
         k: int = 3,
     ) -> list[tuple[Passage, float]]:
         """Recherche les k passages les plus proches avec une similarité cosinus."""
-        requete = self._vectoriser(
-            Counter(termes(question))
-        )
+        requete = self._vectoriser(Counter(termes(question)))
 
         scores = [
             (
                 passage,
-                sum(
-                    poids * vecteur.get(mot, 0.0)
-                    for mot, poids in requete.items()
-                ),
+                sum(poids * vecteur.get(mot, 0.0) for mot, poids in requete.items()),
             )
             for passage, vecteur in zip(
                 self._passages,
@@ -180,14 +148,11 @@ class IndexPassages:
             reverse=True,
         )
 
-        return [
-            (passage, score)
-            for passage, score in scores[:k]
-            if score > 0
-        ]
+        return [(passage, score) for passage, score in scores[:k] if score > 0]
 
 
 # --- Génération : deux stratégies interchangeables
+
 
 class Generateur(Protocol):
     nombre_passages: int
@@ -196,8 +161,7 @@ class Generateur(Protocol):
         self,
         question: str,
         passages: list[Passage],
-    ) -> str:
-        ...
+    ) -> str: ...
 
 
 class GenerateurExtractif:
@@ -231,16 +195,10 @@ def construire_prompt(
 ) -> str:
     """Consignes, données et question restent séparées."""
     extraits = "\n".join(
-        f'<extrait source="{passage.source}">'
-        f"{passage.texte}</extrait>"
-        for passage in passages
+        f'<extrait source="{passage.source}">{passage.texte}</extrait>' for passage in passages
     )
 
-    return (
-        f"{CONSIGNES}\n\n"
-        f"<extraits>\n{extraits}\n</extraits>\n\n"
-        f"Question du client : {question}"
-    )
+    return f"{CONSIGNES}\n\n<extraits>\n{extraits}\n</extraits>\n\nQuestion du client : {question}"
 
 
 class GenerateurOllama:
@@ -281,9 +239,7 @@ class GenerateurOllama:
                 requete,
                 timeout=self.delai_s,
             ) as reponse:
-                contenu = json.loads(
-                    reponse.read()
-                )
+                contenu = json.loads(reponse.read())
 
                 return contenu["response"].strip()
 
@@ -312,12 +268,8 @@ class AssistantClient:
         passages: list[Passage],
         generateur: Generateur | None = None,
     ):
-        self._index = IndexPassages(
-            filtrer_injections(passages)
-        )
-        self._generateur = (
-            generateur or GenerateurExtractif()
-        )
+        self._index = IndexPassages(filtrer_injections(passages))
+        self._generateur = generateur or GenerateurExtractif()
 
     @classmethod
     def depuis_dossier(
@@ -327,15 +279,11 @@ class AssistantClient:
     ) -> AssistantClient:
         passages: list[Passage] = []
 
-        for fichier in sorted(
-            Path(dossier).glob("*.md")
-        ):
+        for fichier in sorted(Path(dossier).glob("*.md")):
             passages.extend(
                 decouper(
                     fichier.name,
-                    fichier.read_text(
-                        encoding="utf-8"
-                    ),
+                    fichier.read_text(encoding="utf-8"),
                 )
             )
 
@@ -357,9 +305,7 @@ class AssistantClient:
     ) -> Reponse:
         resultats = [
             (passage, score)
-            for passage, score in self.rechercher(
-                question.strip()
-            )
+            for passage, score in self.rechercher(question.strip())
             if score >= SEUIL_PERTINENCE
         ]
 
@@ -370,22 +316,14 @@ class AssistantClient:
                 0.0,
             )
 
-        passages = [
-            passage
-            for passage, _ in resultats
-        ][
-            : self._generateur.nombre_passages
-        ]
+        passages = [passage for passage, _ in resultats][: self._generateur.nombre_passages]
 
         texte = self._generateur.generer(
             question,
             passages,
         )
 
-        sources = [
-            f"{passage.source} › {passage.titre}"
-            for passage in passages
-        ]
+        sources = [f"{passage.source} › {passage.titre}" for passage in passages]
 
         return Reponse(
             texte,
@@ -405,18 +343,12 @@ def evaluer(
     for exemple in cas:
         obtenues = [
             f"{passage.source} › {passage.titre}"
-            for passage, _ in assistant.rechercher(
-                exemple["question"]
-            )
+            for passage, _ in assistant.rechercher(exemple["question"])
         ]
 
-        premiers += bool(obtenues) and (
-            obtenues[0] == exemple["source"]
-        )
+        premiers += bool(obtenues) and (obtenues[0] == exemple["source"])
 
-        trois_premiers += (
-            exemple["source"] in obtenues
-        )
+        trois_premiers += exemple["source"] in obtenues
 
     return {
         "hit@1": premiers / len(cas),

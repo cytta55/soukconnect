@@ -69,6 +69,7 @@ routeur = APIRouter(prefix="/api/v1")
 
 # --- Catalogue ---------------------------------------------------------------------------
 
+
 @routeur.get(
     "/produits",
     response_model=list[ProduitDto],
@@ -91,16 +92,8 @@ def lister_produits(
     produits = etat.catalogue.rechercher(
         texte=q,
         categorie=categorie,
-        prix_min=(
-            Decimal(prix_min) / 100
-            if prix_min is not None
-            else None
-        ),
-        prix_max=(
-            Decimal(prix_max) / 100
-            if prix_max is not None
-            else None
-        ),
+        prix_min=(Decimal(prix_min) / 100 if prix_min is not None else None),
+        prix_max=(Decimal(prix_max) / 100 if prix_max is not None else None),
     )
 
     return [
@@ -129,10 +122,7 @@ def _arbre(categorie: Categorie) -> CategorieDto:
     return CategorieDto(
         nom=categorie.nom,
         nombre_produits=categorie.nombre_produits(),
-        enfants=[
-            _arbre(enfant)
-            for enfant in categorie.enfants
-        ],
+        enfants=[_arbre(enfant) for enfant in categorie.enfants],
     )
 
 
@@ -146,6 +136,7 @@ def arbre_des_categories(etat: EtatInjecte):
 
 
 # --- Panier ------------------------------------------------------------------------------
+
 
 @routeur.post(
     "/paniers",
@@ -214,6 +205,7 @@ def retirer_du_panier(
 
 # --- Commandes ---------------------------------------------------------------------------
 
+
 @routeur.post(
     "/commandes",
     response_model=CommandeDto,
@@ -260,10 +252,7 @@ def detail_commande(
 ):
     commande = etat.commandes.obtenir(numero)
 
-    if (
-        email_client is not None
-        and email_client.lower() != commande.client.email
-    ):
+    if email_client is not None and email_client.lower() != commande.client.email:
         raise HTTPException(
             status_code=403,
             detail="Accès refusé",
@@ -294,6 +283,7 @@ def annuler_commande(numero: str, etat: EtatInjecte):
 
 # --- Assistant IA ------------------------------------------------------------------------
 
+
 @routeur.post(
     "/assistant/questions",
     response_model=ReponseDto,
@@ -314,16 +304,13 @@ def poser_question(
 
 # --- Gestion des exceptions --------------------------------------------------------------
 
+
 def _gestionnaire(code: int):
     def gerer(
         request: Request,
         erreur: Exception,
     ) -> JSONResponse:
-        message = (
-            erreur.args[0]
-            if erreur.args
-            else str(erreur)
-        )
+        message = erreur.args[0] if erreur.args else str(erreur)
 
         return JSONResponse(
             status_code=code,
@@ -335,15 +322,13 @@ def _gestionnaire(code: int):
 
 # --- Création de l'application -----------------------------------------------------------
 
+
 def creer_app(etat: Etat | None = None) -> FastAPI:
     """Crée une application avec un état neuf ou injecté."""
     app = FastAPI(
         title="API SoukConnect",
         version="1.0.0",
-        description=(
-            "Catalogue, panier, commandes et assistant client "
-            "des coopératives."
-        ),
+        description=("Catalogue, panier, commandes et assistant client des coopératives."),
     )
 
     app.state.etat = etat or creer_etat_demo()

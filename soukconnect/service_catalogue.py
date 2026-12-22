@@ -71,27 +71,13 @@ class ServiceCatalogue:
             if noeud is None:
                 produits = []
             else:
-                autorises = {
-                    produit.sku
-                    for produit in noeud.tous_les_produits()
-                }
+                autorises = {produit.sku for produit in noeud.tous_les_produits()}
 
-                produits = [
-                    produit
-                    for produit in produits
-                    if produit.sku in autorises
-                ]
+                produits = [produit for produit in produits if produit.sku in autorises]
 
         if texte:
-            trouves = {
-                produit.sku
-                for produit in self._index.rechercher(texte)
-            }
+            trouves = {produit.sku for produit in self._index.rechercher(texte)}
 
-            produits = [
-                produit
-                for produit in produits
-                if produit.sku in trouves
-            ]
+            produits = [produit for produit in produits if produit.sku in trouves]
 
         return produits

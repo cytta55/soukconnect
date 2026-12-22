@@ -22,9 +22,7 @@ class AlerteStock:
 
             if restant < self.seuil:
                 if produit.cooperative is None:
-                    raise ValueError(
-                        "Le produit doit appartenir à une coopérative"
-                    )
+                    raise ValueError("Le produit doit appartenir à une coopérative")
 
                 self.alertes.append(
                     Alerte(
